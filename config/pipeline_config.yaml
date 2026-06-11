@@ -1,0 +1,38 @@
+pipeline:
+  name: medallion-sales-pipeline
+  version: "1.0"
+
+gcs:
+  bronze_prefix: bronze/sales
+  silver_prefix: silver/sales
+  gold_prefix: gold/sales
+  logs_prefix: logs
+
+bigquery:
+  dataset: medallion_pipeline
+  gold_table: gold_sales_aggregated
+
+data_quality:
+  silver:
+    required_columns:
+      - order_id
+      - customer_id
+      - product_name
+      - category
+      - quantity
+      - unit_price
+      - order_date
+      - region
+    not_null_columns:
+      - order_id
+      - order_date
+      - unit_price
+      - quantity
+  gold:
+    required_columns:
+      - order_date
+      - category
+      - region
+      - total_revenue
+      - total_orders
+      - total_quantity
