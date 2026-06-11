@@ -26,6 +26,7 @@ The pipeline ingests raw synthetic retail sales data, cleans and validates it, t
 
 ## Architecture
 
+![Architecture](assets/architecture.png)
 
 **Orchestration:** Airflow DAG runs daily at `00:30 UTC` — creates Dataproc cluster → runs jobs → deletes cluster (always, even on failure).
 
